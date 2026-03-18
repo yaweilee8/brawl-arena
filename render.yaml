@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: brawl-arena
+    runtime: node
+    repo: https://github.com/yaweilee8/brawl-arena
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    plan: free
+    region: singapore
+    autoDeploy: true
