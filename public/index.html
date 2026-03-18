@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brawl Arena - Multiplayer Arena Shooter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="screen active">
+    <div class="login-container">
+      <h1>🎮 Brawl Arena</h1>
+      <p class="subtitle">Multiplayer Arena Shooter</p>
+      
+      <div class="form-group">
+        <label for="player-name">Your Name</label>
+        <input type="text" id="player-name" placeholder="Enter your name" maxlength="12" value="Player">
+      </div>
+      
+      <div class="form-group">
+        <label>Select Team</label>
+        <div class="team-selection">
+          <button class="team-btn blue active" data-team="blue">
+            <span class="team-color"></span>
+            Blue Team
+          </button>
+          <button class="team-btn red" data-team="red">
+            <span class="team-color"></span>
+            Red Team
+          </button>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Select Character</label>
+        <div class="character-selection" id="character-list">
+          <!-- Characters loaded dynamically -->
+        </div>
+      </div>
+      
+      <button id="join-btn" class="btn-primary">Join Battle!</button>
+      
+      <div class="instructions">
+        <h3>How to Play</h3>
+        <ul>
+          <li><strong>WASD</strong> - Move</li>
+          <li><strong>Mouse</strong> - Aim</li>
+          <li><strong>Left Click / Space</strong> - Shoot</li>
+          <li><strong>R</strong> - Reload</li>
+        </ul>
+        <p class="game-mode">Collect 10 gems to win! 💎</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <!-- Team Scores -->
+      <div class="score-board">
+        <div class="team-score blue">
+          <span class="team-name">Blue</span>
+          <span class="gem-count" id="blue-score">0</span>
+          <span class="gem-icon">💎</span>
+        </div>
+        <div class="score-divider">/</div>
+        <div class="team-score red">
+          <span class="gem-icon">💎</span>
+          <span class="gem-count" id="red-score">0</span>
+          <span class="team-name">Red</span>
+        </div>
+      </div>
+      
+      <!-- Player Stats -->
+      <div class="player-stats">
+        <div class="health-bar">
+          <div class="health-fill" id="health-fill"></div>
+          <span class="health-text" id="health-text">3000/3000</span>
+        </div>
+        
+        <div class="ammo-display">
+          <div class="ammo-slots" id="ammo-slots"></div>
+          <span class="reload-indicator" id="reload-indicator">RELOADING...</span>
+        </div>
+        
+        <div class="gems-carried">
+          <span class="label">Gems:</span>
+          <span class="count" id="player-gems">0</span>
+          <span class="max">/ 10</span>
+        </div>
+      </div>
+      
+      <!-- Minimap -->
+      <div class="minimap" id="minimap">
+        <canvas id="minimap-canvas" width="150" height="150"></canvas>
+      </div>
+      
+      <!-- Kill Feed -->
+      <div class="kill-feed" id="kill-feed"></div>
+      
+      <!-- Respawn Screen -->
+      <div class="respawn-screen hidden" id="respawn-screen">
+        <div class="respawn-content">
+          <h2>You were eliminated!</h2>
+          <p class="respawn-timer">Respawning in <span id="respawn-time">3</span>s</p>
+        </div>
+      </div>
+      
+      <!-- Game Over Screen -->
+      <div class="game-over-screen hidden" id="game-over-screen">
+        <div class="game-over-content">
+          <h1 id="winner-text">Blue Team Wins!</h1>
+          <p class="final-score">
+            Final Score: <span id="final-blue">0</span> - <span id="final-red">0</span>
+          </p>
+          <button id="restart-btn" class="btn-primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

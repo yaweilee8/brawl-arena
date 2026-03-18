@@ -1,0 +1,26 @@
+{
+  "name": "brawl-game",
+  "version": "1.0.0",
+  "description": "A Brawl Stars-like multiplayer arena shooter game",
+  "main": "src/server/server.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "dev": "nodemon src/server/server.js",
+    "client": "cd src/client/public && python3 -m http.server 8080"
+  },
+  "keywords": [
+    "game",
+    "multiplayer",
+    "arena",
+    "shooter"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
