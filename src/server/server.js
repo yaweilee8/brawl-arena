@@ -110,8 +110,8 @@ function ensureBots() {
   const redCount = game.getTeamCount('red');
   const characterKeys = Object.keys(CHARACTERS);
   
-  // Add bots to balance teams
-  while (blueCount + redCount < 6) {
+  // Add bots to balance teams (reduced to 4 for memory optimization)
+  while (blueCount + redCount < 4) {
     const team = blueCount <= redCount ? 'blue' : 'red';
     const randomChar = characterKeys[Math.floor(Math.random() * characterKeys.length)];
     game.addBot(team, randomChar);
