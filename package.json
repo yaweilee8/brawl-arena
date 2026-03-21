@@ -8,6 +8,9 @@
     "dev": "nodemon src/server/server.js",
     "client": "cd src/client/public && python3 -m http.server 8080"
   },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "keywords": [
     "game",
     "multiplayer",
