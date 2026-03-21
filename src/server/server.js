@@ -62,7 +62,26 @@ io.on('connection', (socket) => {
   
   // Player input
   socket.on('input', (input) => {
-    game.updatePlayerInput(socket.id, input);
+    if (input.type === 'move') {
+      // Mobile joystick input
+      const player = game.getPlayer(socket.id);
+      if (player) {
+        player.input.up = input.dy < -0.3;
+        player.input.down = input.dy > 0.3;
+        player.input.left = input.dx < -0.3;
+        player.input.right = input.dx > 0.3;
+      }
+    } else if (input.type === 'shoot') {
+      // Mobile shoot with angle
+      const player = game.getPlayer(socket.id);
+      if (player) {
+        player.angle = input.angle;
+        game.playerShoot(socket.id);
+      }
+    } else {
+      // Desktop keyboard/mouse input
+      game.updatePlayerInput(socket.id, input);
+    }
   });
   
   // Player shoot
@@ -113,11 +132,16 @@ server.listen(PORT, () => {
 ║                                                          ║
 ║   Open http://localhost:${PORT} in your browser         ║
 ║                                                          ║
-║   Controls:                                              ║
+║   Desktop Controls:                                      ║
 ║   - WASD or Arrow Keys: Move                            ║
 ║   - Mouse: Aim                                          ║
 ║   - Left Click or Space: Shoot                          ║
 ║   - R: Reload                                           ║
+║                                                          ║
+║   Mobile Controls:                                       ║
+║   - Left Joystick: Move                                 ║
+║   - Right Fire Button: Shoot (Auto-aim)                 ║
+║   - Reload Button: Reload                               ║
 ║                                                          ║
 ╚══════════════════════════════════════════════════════════╝
   `);
