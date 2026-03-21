@@ -43,30 +43,30 @@ class Game {
   }
 
   generateMap() {
-    // Create obstacles (walls, bushes)
+    // Create obstacles (walls, bushes) - simplified for memory optimization
     const { MAP_WIDTH, MAP_HEIGHT, OBSTACLE_RADIUS } = constants;
     
     // Center block
     this.addObstacle(MAP_WIDTH / 2, MAP_HEIGHT / 2, OBSTACLE_RADIUS * 1.5, 'wall');
     
-    // Side walls
-    for (let i = 0; i < 4; i++) {
-      const x = MAP_WIDTH * 0.3 + (i % 2) * MAP_WIDTH * 0.4;
-      const y = MAP_HEIGHT * 0.3 + Math.floor(i / 2) * MAP_HEIGHT * 0.4;
+    // Side walls - reduced from 4 to 2
+    for (let i = 0; i < 2; i++) {
+      const x = MAP_WIDTH * 0.3 + i * MAP_WIDTH * 0.4;
+      const y = MAP_HEIGHT * 0.5;
       this.addObstacle(x, y, OBSTACLE_RADIUS, 'wall');
     }
     
-    // Bushes (hiding spots)
-    for (let i = 0; i < 6; i++) {
-      const angle = (i / 6) * Math.PI * 2;
-      const dist = 300;
+    // Bushes - reduced from 6 to 3
+    for (let i = 0; i < 3; i++) {
+      const angle = (i / 3) * Math.PI * 2;
+      const dist = 250;
       const x = MAP_WIDTH / 2 + Math.cos(angle) * dist;
       const y = MAP_HEIGHT / 2 + Math.sin(angle) * dist;
       this.addObstacle(x, y, OBSTACLE_RADIUS * 0.8, 'bush');
     }
     
-    // Random obstacles
-    for (let i = 0; i < 8; i++) {
+    // Random obstacles - reduced from 8 to 4
+    for (let i = 0; i < 4; i++) {
       const x = 300 + Math.random() * (MAP_WIDTH - 600);
       const y = 300 + Math.random() * (MAP_HEIGHT - 600);
       const type = Math.random() > 0.5 ? 'wall' : 'bush';

@@ -3,10 +3,10 @@
  */
 
 module.exports = {
-  // Game settings
-  TICK_RATE: 60,
-  MAP_WIDTH: 2000,
-  MAP_HEIGHT: 2000,
+  // Game settings (optimized for low-memory VPS)
+  TICK_RATE: 20,  // Reduced from 60 to save CPU
+  MAP_WIDTH: 1500, // Reduced map size
+  MAP_HEIGHT: 1500,
   
   // Team settings
   TEAMS: {
